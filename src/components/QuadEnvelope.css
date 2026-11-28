@@ -89,18 +89,18 @@
   }
 }
 
-/* Underneath Card Interior Glimpse — now just the dark background behind flaps */
+/* Underneath Card Interior Glimpse — dark background behind flaps */
 .curved-interior-glimpse {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at center, #350b0e 0%, #1c0507 65%, #0d0203 100%);
-  transform: translateZ(-1px);
-  -webkit-transform: translateZ(-1px);
-  z-index: 4;
+  transform: translateZ(-2px);
+  -webkit-transform: translateZ(-2px);
+  z-index: 2;
 }
 
-/* Inner invitation card — direct child of scene so it shares the same 3D space
-   as the flaps. GSAP elevates it with z: 32 to pop above them. */
+/* Inner invitation card — tucked inside the envelope pocket behind bottom & side flaps.
+   When the top flap opens, only the upper part of the card is revealed inside the quads. */
 .curved-glimpse-card {
   position: absolute;
   top: 50%;
@@ -110,8 +110,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.35rem;
-  padding: 1.8rem 2.5rem;
+  width: 84%;
+  max-width: 420px;
+  height: 68%;
+  max-height: 520px;
+  padding: 2rem 1.8rem 1.2rem;
   background: radial-gradient(ellipse at top, #FFFDF8 0%, #F5EDE0 65%, #EBDBC1 100%);
   border: 1px solid rgba(201, 168, 76, 0.55);
   border-radius: 8px;
@@ -120,8 +125,8 @@
     inset 0 0 30px rgba(201, 168, 76, 0.1);
   will-change: transform;
   text-align: center;
-  max-width: 85%;
   z-index: 5;
+  pointer-events: none;
 }
 
 .curved-glimpse-bismillah {
@@ -613,6 +618,21 @@
    =================================================== */
 
 @media (max-width: 600px) {
+  .curved-glimpse-card {
+    width: 88%;
+    height: 66%;
+    padding: 1.5rem 1.1rem 0.9rem;
+    gap: 0.25rem;
+  }
+
+  .curved-glimpse-bismillah {
+    font-size: 1.05rem;
+  }
+
+  .curved-glimpse-names {
+    font-size: 1.8rem;
+  }
+
   .curved-seal-medallion {
     width: 95px;
     height: 95px;

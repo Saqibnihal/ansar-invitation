@@ -259,16 +259,15 @@ export default function QuadEnvelope({ onOpen }) {
       soundManager.playCardRiseSound();
     }, 0.7);
 
-    // Inner card elevates from pocket to meet the light
+    // Inner card gently rises inside the envelope pocket (stays inside the quads)
     if (innerCardRef.current) {
-      // Set initial centering via GSAP so subsequent tween merges cleanly
+      // Establish initial centering via GSAP so subsequent tween merges cleanly
       gsap.set(innerCardRef.current, { xPercent: -50, yPercent: -50 });
       tl.to(
         innerCardRef.current,
         {
-          y: -38,
-          z: 60,
-          scale: 1.04,
+          y: -40,
+          z: 0,
           duration: 0.95,
           ease: 'power2.out',
         },
