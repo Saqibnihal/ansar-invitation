@@ -9,6 +9,7 @@ export const weddingData = {
     bride: {
       firstName: 'Nowfiya',
       fullName: 'Nowfiya Basriya',
+      alias: 'Nowfi',
       lastName: 'Basriya',
       initial: 'N',
       parents: 'Daughter of Mr. & Mrs. Nasurutheen',

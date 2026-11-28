@@ -266,25 +266,124 @@ class SoundManager {
   }
 
   /**
-   * Romantic harp / acoustic melodic theme looping in the background
+   * "Dandelions" (Ruth B.) — Calm piano instrumental via audio file,
+   * with Web Audio oscillator fallback.
    */
   startBackgroundMusic() {
     this.init();
-    if (!this.ctx || this.musicPlaying) return;
+    if (this.musicPlaying) return;
     this.musicPlaying = true;
+
+    // Try loading the pre-rendered audio file first
+    if (!this.bgAudio) {
+      this._tryAudioFile();
+    } else {
+      this._resumeAudio();
+    }
+  }
+
+  /** Attempt to play the pre-rendered M4A/WAV piano track */
+  _tryAudioFile() {
+    // Try M4A first (smaller), then WAV fallback
+    const sources = ['/music/dandelions-instrumental.m4a', '/music/dandelions-instrumental.wav'];
+    let attempt = 0;
+
+    const tryNext = () => {
+      if (attempt >= sources.length) {
+        // All file formats failed — fall back to oscillator synthesis
+        this._startSynthFallback();
+        return;
+      }
+
+      const audio = new Audio();
+      audio.preload = 'auto';
+      audio.loop = true;
+      audio.volume = 0;          // start silent for fade-in
+      audio.src = sources[attempt];
+
+      const onCanPlay = () => {
+        audio.removeEventListener('canplaythrough', onCanPlay);
+        audio.removeEventListener('error', onError);
+        this.bgAudio = audio;
+        // Gentle fade-in over 3 seconds
+        audio.play().then(() => {
+          this._fadeAudioIn(audio, 0.38, 3.0);
+        }).catch(() => {
+          // Autoplay blocked — will retry on next user interaction
+          this._startSynthFallback();
+        });
+      };
+
+      const onError = () => {
+        audio.removeEventListener('canplaythrough', onCanPlay);
+        audio.removeEventListener('error', onError);
+        attempt++;
+        tryNext();
+      };
+
+      audio.addEventListener('canplaythrough', onCanPlay, { once: true });
+      audio.addEventListener('error', onError, { once: true });
+      audio.load();
+    };
+
+    tryNext();
+  }
+
+  /** Smooth volume fade-in for HTML5 Audio */
+  _fadeAudioIn(audio, targetVol, durSec) {
+    const steps = 60;
+    const interval = (durSec * 1000) / steps;
+    let step = 0;
+    const id = setInterval(() => {
+      step++;
+      audio.volume = Math.min(targetVol, (step / steps) * targetVol);
+      if (step >= steps) clearInterval(id);
+    }, interval);
+    this._fadeInterval = id;
+  }
+
+  /** Smooth volume fade-out for HTML5 Audio */
+  _fadeAudioOut(audio, durSec, onDone) {
+    if (this._fadeInterval) clearInterval(this._fadeInterval);
+    const startVol = audio.volume;
+    const steps = 40;
+    const interval = (durSec * 1000) / steps;
+    let step = 0;
+    this._fadeInterval = setInterval(() => {
+      step++;
+      audio.volume = Math.max(0, startVol * (1 - step / steps));
+      if (step >= steps) {
+        clearInterval(this._fadeInterval);
+        this._fadeInterval = null;
+        if (onDone) onDone();
+      }
+    }, interval);
+  }
+
+  /** Resume a previously paused audio track */
+  _resumeAudio() {
+    if (this.bgAudio) {
+      this.bgAudio.play().then(() => {
+        this._fadeAudioIn(this.bgAudio, 0.38, 1.5);
+      }).catch(() => {});
+    }
+  }
+
+  /** Oscillator-based fallback: gentle Dandelions chord progression */
+  _startSynthFallback() {
+    if (!this.ctx) return;
 
     this.musicGain = this.ctx.createGain();
     this.musicGain.gain.setValueAtTime(0.01, this.ctx.currentTime);
-    this.musicGain.gain.linearRampToValueAtTime(0.15, this.ctx.currentTime + 3);
+    this.musicGain.gain.linearRampToValueAtTime(0.12, this.ctx.currentTime + 3);
     this.musicGain.connect(this.ctx.destination);
 
-    // Romantic chord progression (F# major / Eb minor romantic mood)
-    // C#4, F4, G#4, C5, D#5, F5, G#5, A#5
+    // Dandelions chord progression: Gb - Bbm - Db - Ab (in Db major)
     const notes = [
-      [261.63, 329.63, 392.0, 523.25], // C major
-      [220.0, 261.63, 329.63, 440.0],  // A minor
-      [174.61, 220.0, 261.63, 349.23], // F major
-      [196.0, 246.94, 293.66, 392.0],  // G major
+      [184.99, 233.08, 277.18, 369.99],  // Gb major (Gb3-Bb3-Db4-Gb4)
+      [233.08, 277.18, 349.23, 466.16],  // Bb minor (Bb3-Db4-F4-Bb4)
+      [138.59, 174.61, 207.65, 277.18],  // Db major (Db3-F3-Ab3-Db4)
+      [207.65, 261.63, 311.13, 415.30],  // Ab major (Ab3-C4-Eb4-Ab4)
     ];
 
     let chordIndex = 0;
@@ -292,50 +391,51 @@ class SoundManager {
 
     const playNextNote = () => {
       if (!this.musicPlaying || !this.ctx) return;
-
       const chord = notes[chordIndex];
-      const freq = chord[step % chord.length] * (step > 4 ? 1.5 : 1.0);
+      const freq = chord[step % chord.length];
       const t = this.ctx.currentTime;
 
-      // Bell / harp harmonic oscillator
       const osc = this.ctx.createOscillator();
       const oscGain = this.ctx.createGain();
-
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, t);
 
-      // Warm acoustic decay
       oscGain.gain.setValueAtTime(0.001, t);
-      oscGain.gain.linearRampToValueAtTime(0.2, t + 0.05);
+      oscGain.gain.linearRampToValueAtTime(0.18, t + 0.05);
       oscGain.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
 
       osc.connect(oscGain);
       oscGain.connect(this.musicGain);
-
       osc.start(t);
       osc.stop(t + 2.3);
 
       step++;
-      if (step >= 8) {
+      if (step >= 6) {
         step = 0;
         chordIndex = (chordIndex + 1) % notes.length;
       }
     };
 
-    // Trigger notes every 420ms
     playNextNote();
-    this.musicInterval = setInterval(playNextNote, 420);
+    this.musicInterval = setInterval(playNextNote, 417);
   }
 
   stopBackgroundMusic() {
     if (!this.musicPlaying) return;
     this.musicPlaying = false;
 
+    // Stop audio file playback with fade-out
+    if (this.bgAudio) {
+      this._fadeAudioOut(this.bgAudio, 1.2, () => {
+        this.bgAudio.pause();
+      });
+    }
+
+    // Stop oscillator fallback
     if (this.musicInterval) {
       clearInterval(this.musicInterval);
       this.musicInterval = null;
     }
-
     if (this.musicGain && this.ctx) {
       this.musicGain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 1.2);
     }

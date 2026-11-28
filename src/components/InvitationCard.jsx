@@ -141,7 +141,7 @@ export default function InvitationCard() {
 
               <div className="name-group">
                 <h1 className="bride-name">{couple.bride.firstName}</h1>
-                <p className="full-name-subtitle">{couple.bride.fullName}</p>
+                <p className="full-name-subtitle">Nowfiyath Basariya</p>
                 <p className="parent-names">{couple.bride.parents}</p>
               </div>
             </div>

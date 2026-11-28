@@ -42,9 +42,9 @@ export default function OurStory() {
             />
             <div className="portrait-caption">
               <div className="caption-names">
-                <span className="caption-name">{couple.bride.fullName}</span>
-                <span className="caption-amp">&</span>
-                <span className="caption-name">{couple.groom.fullName}</span>
+                <span className="caption-name">{couple.groom.firstName} & {couple.bride.alias}</span>
+                {/* <span className="caption-amp">&</span>
+                <span className="caption-name">{couple.bride.alias}</span> */}
               </div>
               <span className="caption-tagline">Together Forever</span>
             </div>

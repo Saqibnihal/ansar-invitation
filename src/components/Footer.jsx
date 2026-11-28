@@ -20,7 +20,7 @@ export default function Footer({ onReplayEnvelope }) {
         <div className="footer-ornament">❦</div>
 
         <p className="footer-names">
-          {couple.groom.fullName} & {couple.bride.fullName}
+          {couple.groom.firstName} & {couple.bride.firstName}
         </p>
 
         <p className="footer-date">{date.display}</p>
