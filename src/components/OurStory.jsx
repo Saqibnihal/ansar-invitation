@@ -35,15 +35,17 @@ export default function OurStory() {
           >
             <div className="portrait-gold-rim" />
             <img
-              src="/images/couple.jpg"
+              src="/images/hand.png"
               alt={`${couple.groom.fullName} & ${couple.bride.fullName}`}
               className="story-portrait"
               loading="lazy"
             />
             <div className="portrait-caption">
-              <span className="caption-names">
-                {couple.groom.fullName} & {couple.bride.fullName}
-              </span>
+              <div className="caption-names">
+                <span className="caption-name">{couple.bride.fullName}</span>
+                <span className="caption-amp">&</span>
+                <span className="caption-name">{couple.groom.fullName}</span>
+              </div>
               <span className="caption-tagline">Together Forever</span>
             </div>
           </motion.div>

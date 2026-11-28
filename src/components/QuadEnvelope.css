@@ -89,24 +89,24 @@
   }
 }
 
-/* Underneath Card Interior Glimpse */
+/* Underneath Card Interior Glimpse — now just the dark background behind flaps */
 .curved-interior-glimpse {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: radial-gradient(ellipse at center, #350b0e 0%, #1c0507 65%, #0d0203 100%);
-  transform: translateZ(-2px);
-  -webkit-transform: translateZ(-2px);
+  transform: translateZ(-1px);
+  -webkit-transform: translateZ(-1px);
   z-index: 4;
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
 }
 
+/* Inner invitation card — direct child of scene so it shares the same 3D space
+   as the flaps. GSAP elevates it with z: 32 to pop above them. */
 .curved-glimpse-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(0px);
+  -webkit-transform: translate(-50%, -50%) translateZ(0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -119,9 +119,9 @@
     0 15px 45px rgba(0, 0, 0, 0.6),
     inset 0 0 30px rgba(201, 168, 76, 0.1);
   will-change: transform;
-  transform-style: preserve-3d;
   text-align: center;
   max-width: 85%;
+  z-index: 5;
 }
 
 .curved-glimpse-bismillah {
@@ -150,12 +150,13 @@
 }
 
 .curved-glimpse-names {
-  font-family: 'Cinzel', 'Playfair Display', 'Georgia', serif;
-  font-size: clamp(1.25rem, 4vw, 1.75rem);
-  letter-spacing: 0.08em;
+  font-family: 'Alex Brush', 'Allura', cursive;
+  font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+  letter-spacing: 0.02em;
   color: #5C1A1B;
-  margin: 0.15rem 0;
-  font-weight: 700;
+  margin: 0.2rem 0;
+  font-weight: 400;
+  line-height: 1.2;
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 

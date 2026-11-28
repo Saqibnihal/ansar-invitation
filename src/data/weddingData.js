@@ -7,8 +7,8 @@ export const weddingData = {
   // Couple Information
   couple: {
     bride: {
-      firstName: 'Nowfi',
-      fullName: 'Nowfi Basriya',
+      firstName: 'Nowfiya',
+      fullName: 'Nowfiya Basriya',
       lastName: 'Basriya',
       initial: 'N',
       parents: 'Daughter of Mr. & Mrs. Nasurutheen',
@@ -91,7 +91,7 @@ export const weddingData = {
     city: 'Tirunelveli, Tamil Nadu',
     country: 'India',
     pin: '627103',
-    mapUrl: 'https://maps.google.com/?q=Mohideen+Masjid+Eruvadi+Tirunelveli',
+    mapUrl: 'https://maps.app.goo.gl/RqaFxBTMyyUe1vpdA',
     mapEmbed:
       'https://maps.google.com/maps?q=Mohideen+Masjid+Eruvadi+Tirunelveli&t=&z=15&ie=UTF8&iwloc=&output=embed',
     directions: 'Wedding ceremony (Nikah) at Mohideen Masjid at 11:30 AM, followed by celebratory lunch after Zuhar at Baithussalam, Eruvadi, Tirunelveli.',

@@ -188,8 +188,8 @@
 }
 
 .success-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.2rem;
+  font-family: 'Alex Brush', cursive;
+  font-size: 2.6rem;
   color: #C9A84C;
   margin: 0 0 1rem;
 }
@@ -203,9 +203,9 @@
 }
 
 .success-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: 1.5rem;
-  color: rgba(201, 168, 76, 0.7);
+  font-family: 'Alex Brush', cursive;
+  font-size: 1.85rem;
+  color: rgba(201, 168, 76, 0.85);
   margin: 0;
 }
 

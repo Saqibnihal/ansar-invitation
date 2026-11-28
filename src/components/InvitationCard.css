@@ -231,12 +231,12 @@
 
 .bride-name,
 .groom-name {
-  font-family: 'Playfair Display', 'Cinzel', 'Georgia', serif;
-  font-size: clamp(2.4rem, 6.5vw, 3.4rem);
+  font-family: 'Alex Brush', 'Allura', cursive;
+  font-size: clamp(2.8rem, 7.5vw, 4.2rem);
   color: #5C1A1B;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
   margin: 0;
   text-shadow:
     0 1px 2px rgba(92, 26, 27, 0.15),
@@ -290,8 +290,8 @@
 }
 
 .ampersand {
-  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(2.2rem, 5.5vw, 2.9rem);
   background: linear-gradient(135deg, #7A1E20 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

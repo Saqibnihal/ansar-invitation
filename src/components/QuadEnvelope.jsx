@@ -261,11 +261,13 @@ export default function QuadEnvelope({ onOpen }) {
 
     // Inner card elevates from pocket to meet the light
     if (innerCardRef.current) {
+      // Set initial centering via GSAP so subsequent tween merges cleanly
+      gsap.set(innerCardRef.current, { xPercent: -50, yPercent: -50 });
       tl.to(
         innerCardRef.current,
         {
           y: -38,
-          z: 32,
+          z: 60,
           scale: 1.04,
           duration: 0.95,
           ease: 'power2.out',
@@ -384,18 +386,22 @@ export default function QuadEnvelope({ onOpen }) {
 
       {/* THE 3D ENVELOPE ASSEMBLY */}
       <div className="curved-envelope-scene" ref={envelopeWrapRef}>
-        {/* Underneath Card Interior Glimpse */}
-        <div className="curved-interior-glimpse" aria-hidden="true">
-          <div className="curved-glimpse-card" ref={innerCardRef}>
-            <span className="curved-glimpse-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
-            <span className="curved-glimpse-ornament">✦ ❦ ✦</span>
-            <p className="curved-glimpse-subtitle">Wedding Invitation</p>
-            <h2 className="curved-glimpse-names">
-              {couple.groom.firstName} & {couple.bride.firstName}
-            </h2>
-            <p className="curved-glimpse-date">{date.display}</p>
-            <p className="curved-glimpse-venue">Eruvadi, Tamil Nadu</p>
-          </div>
+        {/* Background behind all flaps */}
+        <div className="curved-interior-glimpse" aria-hidden="true" />
+
+        {/* Inner invitation card — must be a DIRECT child of the scene (not nested
+             inside interior-glimpse) so its GSAP translateZ elevates it into the
+             same 3D stacking space as the flaps. iOS WebKit does not let a child's
+             Z position break through a parent's stacking context to overlap siblings. */}
+        <div className="curved-glimpse-card" ref={innerCardRef}>
+          <span className="curved-glimpse-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+          <span className="curved-glimpse-ornament">✦ ❦ ✦</span>
+          <p className="curved-glimpse-subtitle">Wedding Invitation</p>
+          <h2 className="curved-glimpse-names">
+            {couple.groom.firstName} & {couple.bride.firstName}
+          </h2>
+          <p className="curved-glimpse-date">{date.display}</p>
+          <p className="curved-glimpse-venue">Eruvadi, Tamil Nadu</p>
         </div>
 
         {/* FLAP 3: BOTTOM FLAP
